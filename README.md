@@ -1,134 +1,95 @@
-# ExpandableText
+<h1 align="center">ExpandableText</h1>
 
-[![Swift](https://github.com/ivan-magda/swiftui-expandable-text/actions/workflows/swift.yml/badge.svg)](https://github.com/ivan-magda/swiftui-expandable-text/actions/workflows/swift.yml)
-[![Swift versions](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Fivan-magda%2Fswiftui-expandable-text%2Fbadge%3Ftype%3Dswift-versions)](https://swiftpackageindex.com/ivan-magda/swiftui-expandable-text)
-[![Platforms](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Fivan-magda%2Fswiftui-expandable-text%2Fbadge%3Ftype%3Dplatforms)](https://swiftpackageindex.com/ivan-magda/swiftui-expandable-text)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-
-SwiftUI text that renders markdown, truncates to a line limit, and expands on tap with an animated "more" button.
-
-<p align="leading">
-  <img src="demo/expandable-text-demo.gif" width="240" alt="ExpandableText Demo">&nbsp;&nbsp;<img src="demo/markdown-demo.gif" width="240" alt="Markdown Demo">&nbsp;&nbsp;<img src="demo/customization-demo.gif" width="240" alt="Customization Demo">
+<p align="center">
+  A SwiftUI view that adds a <b>more</b> button when text exceeds the line limit.
 </p>
 
-## Table of Contents
+<p align="center">
+  <a href="https://github.com/ivan-magda/swiftui-expandable-text/actions/workflows/swift.yml"><img src="https://github.com/ivan-magda/swiftui-expandable-text/actions/workflows/swift.yml/badge.svg" alt="Swift"></a>
+  <a href="https://swiftpackageindex.com/ivan-magda/swiftui-expandable-text"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Fivan-magda%2Fswiftui-expandable-text%2Fbadge%3Ftype%3Dswift-versions" alt="Swift versions"></a>
+  <a href="https://swiftpackageindex.com/ivan-magda/swiftui-expandable-text"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Fivan-magda%2Fswiftui-expandable-text%2Fbadge%3Ftype%3Dplatforms" alt="Platforms"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
+</p>
 
-- [Background](#background)
-- [Features](#features)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Available Modifiers](#available-modifiers)
-- [How It Works](#how-it-works)
-- [Project Structure](#project-structure)
-- [Contributing](#contributing)
-- [License](#license)
-
-## Background
-
-Long text in a compact layout, such as an article preview, a comment, or a product description, often needs to collapse to a few lines with a way to reveal the rest. `ExpandableText` handles this in a single view: it measures the full text against the truncated version, shows a "more" button only when the content overflows, and reveals the rest with an animation on tap. It renders markdown in string literals and keeps the truncation fade on the correct edge in right-to-left layouts.
-
-## Features
-
-- Renders markdown in string literals: **bold**, *italic*, ~~strikethrough~~, `code`, and [links](url)
-- Detects truncation automatically by measuring intrinsic against truncated size
-- Shows the "more" button only when the text overflows the line limit
-- Animates expansion with a configurable animation
-- Fades the truncated edge with a gradient mask that is RTL-aware
-- Customizes the button text, font, and foreground style
-- Runs on iOS, macOS, tvOS, and watchOS
-
-## Installation
-
-### Xcode
-
-1. Open **File** > **Add Package Dependencies...**
-2. Enter the repository URL: `https://github.com/ivan-magda/swiftui-expandable-text.git`
-3. Select the version rule and add the `ExpandableText` library to your target.
-
-### Package.swift
-
-Add the package to your `dependencies`:
-
-```swift
-dependencies: [
-    .package(url: "https://github.com/ivan-magda/swiftui-expandable-text.git", from: "2.1.0")
-]
-```
-
-Then add the product to your target:
-
-```swift
-.target(
-    name: "YourTarget",
-    dependencies: [
-        .product(name: "ExpandableText", package: "swiftui-expandable-text")
-    ]
-)
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/demos/hero-dark.png">
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/demos/hero-light.png">
+    <source media="(prefers-color-scheme: dark)" type="image/avif" srcset="docs/demos/hero-dark.avif">
+    <source type="image/avif" srcset="docs/demos/hero-light.avif">
+    <img src="docs/demos/hero-light.png" width="100%" alt="Tapping More at the end of the third line reveals the rest of a cabin review.">
+  </picture>
+</p>
 
 ## Usage
-
-### Basic
 
 ```swift
 import SwiftUI
 import ExpandableText
 
-struct ContentView: View {
+struct Review: View {
+    let comment: String
+
     var body: some View {
-        ExpandableText("Lorem ipsum dolor sit amet, consectetur adipiscing elit...")
-            .padding()
+        ExpandableText(verbatim: comment)
+            .moreButtonText("More")
     }
 }
 ```
 
-### Markdown
+By default, you see up to three lines. Tap **More** to reveal the rest of the text. The button disappears once the text expands.
 
-A string literal is treated as a `LocalizedStringKey`, so markdown is rendered:
+## Installation
 
-```swift
-ExpandableText("This is **bold**, *italic*, and ~~strikethrough~~ text. Visit [Apple](https://apple.com) for more.")
+The package requires Swift 6.0 or later. It supports iOS 15+, macOS 12+, tvOS 15+, and watchOS 8+.
+
+### Xcode
+
+Choose **File → Add Package Dependencies…**, enter the URL below, and add **ExpandableText** to your target.
+
+```text
+https://github.com/ivan-magda/swiftui-expandable-text.git
 ```
 
-For a `String` variable, or to display text without markdown parsing, use `verbatim:`. Leading and trailing whitespace is trimmed:
+### Package.swift
+
+Add the package to your dependencies.
 
 ```swift
-let content = fetchUserComment()
-ExpandableText(verbatim: content)
+.package(url: "https://github.com/ivan-magda/swiftui-expandable-text.git", from: "2.1.0")
 ```
 
-### Customization
+Then add the product to your target’s dependencies.
 
 ```swift
-ExpandableText(verbatim: longText)
-    .font(.body)
-    .foregroundStyle(.primary)
-    .lineLimit(3)
-    .moreButtonText("Show more")
-    .moreButtonFont(.caption.bold())
-    .moreButtonForegroundStyle(.blue)
+.product(name: "ExpandableText", package: "swiftui-expandable-text")
+```
+
+## Markdown and plain text
+
+SwiftUI treats a string literal as a `LocalizedStringKey` and renders inline Markdown, including bold, italics, strikethrough, inline code, and links.
+
+```swift
+ExpandableText("Take the **lake trail** past the *old boathouse*.")
+```
+
+For user comments or other `String` values, use `ExpandableText(verbatim:)`. It trims leading and trailing whitespace and leaves Markdown syntax intact.
+
+## Customization
+
+```swift
+ExpandableText(verbatim: comment)
+    .lineLimit(2)
+    .moreButtonText("Read more")
+    .moreButtonFont(.callout.bold())
+    .moreButtonForegroundStyle(.indigo)
     .expandAnimation(.easeOut)
 ```
 
-The `moreButtonForegroundStyle` modifier accepts any `ShapeStyle`, so gradients work too:
-
-```swift
-ExpandableText(verbatim: longText)
-    .moreButtonForegroundStyle(
-        .linearGradient(
-            colors: [.purple, .pink],
-            startPoint: .leading,
-            endPoint: .trailing
-        )
-    )
-```
-
-## Available Modifiers
-
 | Modifier | Description | Default |
 |----------|-------------|---------|
-| `font(_:)` | Font for the text content | `.body` |
-| `foregroundStyle(_:)` | Color of the text | `.primary` |
+| `font(_:)` | Text font | `.body` |
+| `foregroundStyle(_:)` | Text color | `.primary` |
 | `lineLimit(_:)` | Maximum lines shown when collapsed | `3` |
 | `moreButtonText(_:)` | Text on the expand button | `"more"` |
 | `moreButtonFont(_:)` | Font for the button | Inherits `font(_:)` |
@@ -137,31 +98,18 @@ ExpandableText(verbatim: longText)
 
 > `foregroundColor(_:)` remains available but is deprecated in favor of `foregroundStyle(_:)`.
 
-## How It Works
+`moreButtonForegroundStyle(_:)` accepts any `ShapeStyle`, including gradients.
 
-The view renders the text twice: once visible with the line limit applied, and once hidden and unconstrained. It reads both sizes through a `PreferenceKey` and compares them; when they differ, the text is truncated. That drives the `isTruncated` state, which gates a gradient mask over the trailing edge and the "more" button overlay. Tapping the button toggles the expanded state inside the configured animation. The gradient mask reads the layout direction, so the fade falls on the correct edge in RTL.
+## Documentation
 
-## Project Structure
+See the [API reference](https://ivan-magda.github.io/swiftui-expandable-text/documentation/expandabletext/) for initializers and modifiers.
 
-```
-Sources/ExpandableText/
-├── ExpandableText.swift            # Main view, initializers, truncation state
-├── ExpandableText+Modifiers.swift  # Value-semantic customization modifiers
-├── TruncationTextMask.swift        # RTL-aware gradient fade mask
-└── ViewSizeReader.swift            # PreferenceKey-based size measurement
-```
+[ExpandableText](Sources/ExpandableText/ExpandableText.swift) measures the text twice, once with the line limit and once without it. If the sizes differ, the [gradient mask](Sources/ExpandableText/TruncationTextMask.swift) fades the last line into the button. In right-to-left layouts, the fade appears on the left.
 
 ## Contributing
 
-Issues and pull requests are welcome. To build and test locally:
-
-```bash
-swift build
-swift test
-```
-
-SwiftLint runs in CI with `--strict`; the configuration is in `.swiftlint.yml`.
+Issues and pull requests are welcome. Run `swift build` and `swift test` locally. CI also runs [SwiftLint](.swiftlint.yml) in strict mode.
 
 ## License
 
-ExpandableText is released under the MIT License. See [LICENSE](LICENSE) for details.
+[MIT](LICENSE)
